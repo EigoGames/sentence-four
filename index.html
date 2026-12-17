@@ -1,26 +1,70 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sentence Four • 3年</title>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sentence Four | Tabletop • 3年</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf6eb;color:#152957;font:600 clamp(13px,1.7vmin,19px) Arial,sans-serif}main{width:min(97%,154vh,1400px);margin:auto;padding:2vh 0}header,nav,section,footer{display:flex;align-items:center;gap:.6em}header,footer{justify-content:space-between}h1{margin:0;font:bold 1.85em Georgia;letter-spacing:-.05em}h1 span{color:#2955c2}button{font:inherit;color:inherit;border:none;cursor:pointer;background:white;padding:.65em 1em;border-radius:.75em;box-shadow:0 2px 0 #15295733}button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],#drop{background:#152957;color:white}
 section{margin:2vh 0 1.3vh;background:white;border:1px solid #dedbcc;border-radius:1em;padding:.55em;min-height:4.7em}#turn{display:flex;align-items:center;gap:.55em;padding:0 .7em;white-space:nowrap}i,.chip{display:grid;place-items:center;border-radius:50%;background:#ff705d;color:#59252a;box-shadow:inset 0 -4px #0002,inset 0 0 0 2px #0001}i{width:2.3em;height:2.3em;font-style:normal}.gold{background:#ffce42;color:#573d00}#phrase{flex:1;text-align:center;font-size:1.32em}strong{color:#2251be}#drop{min-height:3em}
-article{display:grid;grid-template-columns:16% 84%}aside,#board{height:clamp(280px,55vh,640px);padding:1.4vh 0;display:grid}aside{grid-template-rows:repeat(5,1fr);font-size:1.17em}aside div{align-self:center;padding-right:.45em}#board{grid-template-columns:repeat(7,1fr);background:#2856c8;padding-inline:.8%;border-radius:1.4em;box-shadow:0 6px #173b93;overflow:hidden}
+article{display:grid;grid-template-columns:16% 84%}aside,#board{height:clamp(280px,55vh,640px);padding:1.4vh 0;display:grid}aside{grid-template-rows:repeat(5,1fr);font-size:1.17em}aside div{align-self:center;padding-right:.45em}#board{grid-template-columns:repeat(7,1fr);background:#076964;padding-inline:.8%;border-radius:1.4em;box-shadow:0 6px #173b93;overflow:hidden}
 .col{container-type:size;display:grid;grid-template-rows:repeat(5,1fr);background:none;padding:0;box-shadow:none;min-height:0} .col:hover,.chosen{background:#ffffff25;filter:none}.col:disabled{opacity:1}.cell{display:grid;place-items:center;position:relative;border-radius:50%;width:min(90%, 17cqh);aspect-ratio:1;margin:auto;background:#f5f8ff;box-shadow:inset 0 4px #173e97;color:#27417b;font-weight:bold}.target{background:#fff1bb;outline:3px solid #ffcd43}.chip{position:absolute;inset:0;font-size:1.55em}.win{outline:4px solid white;outline-offset:-6px}.fall{animation:fall .38s ease-in}@keyframes fall{from{transform:translateY(var(--from))}85%{transform:translateY(4%)}}
 #ends{margin:1.8vh .65% 2vh 16.65%;display:grid;grid-template-columns:repeat(7,1fr)}#ends div{text-align:center;padding:0 .3em;line-height:1.25}small{display:block;color:#3459ad;margin-bottom:.3em}dialog{border:none;border-radius:1em;color:inherit;max-width:min(92vw,440px);line-height:1.55}dialog::backdrop{background:#101e48aa}dialog button{background:#edf2ff}button:focus-visible{outline:3px solid #ee8623;outline-offset:-3px}
 @media(max-width:800px){body{font-size:12px}header,section,footer{flex-wrap:wrap}.cell{font-size:11px;overflow-wrap:anywhere}button{padding:.6em}#phrase{min-width:45%}aside{font-size:1em}#ends div{overflow-wrap:anywhere}}@media(prefers-reduced-motion:reduce){.fall{animation:none}}
+
+body{font-family:Arial,"Noto Sans CJK JP","Yu Gothic",sans-serif}
+#rules{text-align:center;width:760px;max-width:95vw;max-height:95dvh;padding:18px;font-size:15px}
+#rules h2{margin:0;font-size:23px}
+#rules p{margin:4px 0 12px;font-weight:500}
+.steps,.wins{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.steps div{background:#eef4ff;padding:10px;border-radius:12px;text-align:left;font-size:14px;font-weight:500}
+.steps b{display:block;color:#1944a4;text-align:center;font-size:16px}
+.steps svg{display:block;margin:6px auto;height:80px;max-width:100%}
+#rules h3{margin:12px 0 6px}
+.wins{grid-template-columns:repeat(4,1fr);max-width:520px;margin:auto}
+.wins svg{display:block;width:100%;max-width:90px;margin:0 auto 3px}
+#rules button{margin-top:12px;background:#204dbb;color:white;padding:.65em 3em}
+@media(max-width:620px){.steps{grid-template-columns:1fr}.steps svg{float:left;width:35%;margin:0 8px 0 0;height:66px}.steps div{display:flow-root}.wins{font-size:12px}#phrase{font-size:1.1em}}
+body{color:#123b3c;background-color:#efd0a5;background-image:radial-gradient(ellipse at 40% 20%,#fff4dca8,transparent 85%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .26' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .20 0 0 0 0 .06 0 0 0 .33 0'/%3E%3C/filter%3E%3Cpath filter='url(%23w)' d='M0 0H700V400H0Z'/%3E%3C/svg%3E");min-height:100vh}
+main{width:min(96%,145vh,1420px)}
+h1{font:1000 2em Arial;letter-spacing:-.06em;text-shadow:0 2px #fff7dc}h1 span{color:#af321e}
+button,section{background:linear-gradient(#fffef6,#f7ebd1);box-shadow:inset 0 2px white,0 3px #b49971,0 5px 6px #572f1429}
+button[aria-pressed=true],#drop,#rules button{background:linear-gradient(#107f79,#045751);box-shadow:inset 0 2px #ffffff55,0 3px #013537,0 5px 6px #572f1429}
+#drop:disabled{opacity:.7}
+section{margin:1.6vh 0 2vh;border:0;min-height:4em}
+.frame{position:relative}
+.frame:before,.frame:after{content:"";position:absolute;bottom:-14px;left:2%;width:10%;height:17%;border-radius:10px 10px 6px 6px;background:linear-gradient(90deg,#023233,#05837e 12%,#024440 78%,#012a2f);box-shadow:0 4px #01252a,2px 7px 7px #4a251582}
+.frame:after{left:auto;right:2%}
+#board{position:relative;z-index:1;padding:2.1vh 1%;background:linear-gradient(115deg,#ffffff18,transparent 32%,#021c201c 80%),linear-gradient(#158e87,#036a68 46%,#055753);border-radius:1.7em;box-shadow:inset 0 3px 3px #acfff4aa,inset 4px 0 5px #8affe755,inset -4px -5px 5px #002d32aa,0 6px #023937,0 9px #012b2e,5px 16px 15px #542c1566}
+#board:after{content:"EigoGames";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font:bold clamp(10px,1.6vh,16px) Arial;color:#003937;text-shadow:0 1px #66c9ba88;pointer-events:none}
+.col{box-shadow:none!important;background:transparent}
+.col:hover,.chosen{background:#c0fff922;filter:none}
+.cell{overflow:hidden;color:#3d453c;background:linear-gradient(150deg,#d4bd98,#ffefd1 65%);box-shadow:0 -2px 2px #002b30,0 3px 2px #8efdee88,0 0 0 3px #014344}
+.cell:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 1px 4px 5px #16170999,inset 1px 8px 11px #2e1d0a33}
+.cell.target{background:#fff3ac;outline:3px solid #ffd04a;box-shadow:0 0 13px #ffcb38}
+.chip,i{--light:#ff8a60;--mid:#f44730;--dark:#a31b13;color:#9e2418;background:radial-gradient(ellipse at 32% 12%,#fff9,transparent 30%),linear-gradient(150deg,var(--light),var(--mid) 55%,var(--dark));box-shadow:inset 1px 2px 2px #fff8,inset -2px -3px 3px #60100080;text-shadow:0 1px 1px #fff8,0 -1px #47000099}
+.gold{--light:#ffe685;--mid:#ffbf15;--dark:#d88000;color:#995100}
+.chip:before{content:"";position:absolute;inset:13%;border-radius:50%;box-shadow:0 1px 1px #fffb,0 -1px 2px var(--dark),inset 0 2px 3px var(--dark),inset 0 -2px 3px var(--light);border:2px solid var(--mid)}
+.win{outline:3px solid #fff9cd;outline-offset:-5px}
+#ends{margin-top:22px}small{color:#154542}aside div,#ends div{text-shadow:0 1px #fff8}
+@media(max-width:800px){header nav{flex-wrap:wrap}header{gap:8px}#phrase{font-size:1em;min-width:25%}.chip{font-size:1.2em}}
 </style>
 <main>
-<header><h1>Sentence <span>Four</span></h1><nav><button id=a>Board 1</button><button id=b>Board 2</button><button id=help>How to play</button></nav></header>
-<section><div id=turn></div><div role=status id=phrase></div><button id=drop>Drop chip ↓</button></section>
-<article><aside id=starts></aside><div id=board></div></article><div id=ends></div>
-<footer><span>Choose a column (1–7) · Say your sentence · Drop your chip</span><nav><button id=undo>↶ Undo</button><button id=reset>New game</button></nav></footer>
-<dialog id=rules><h2>How to play</h2>Two players share one screen. Red goes first.<ol><li>Choose a column. Your chip will land in the lowest empty space, from bottom (下) to top (上).</li><li>Read across from the left, add the words in the space, then finish with the words below the column. Use “not” only if it fits your opinion. Say your sentence aloud.</li><li>Click Drop chip. Now it’s your partner’s turn.</li></ol>Connect four of your chips across, down or diagonally to win. Each board keeps its own game while this page is open.<p><button onclick="rules.close()">Got it</button></p></dialog>
-<dialog id=clearGame><h2>Start a new game?</h2><p>This clears only the current board.</p><button onclick="clearGame.close()">Cancel</button> <button id=yes>Start over</button></dialog>
+<header><h1>Sentence <span>Four</span></h1><nav><button id=sound aria-label="効果音"></button><button id=a>ボード 1</button><button id=b>ボード 2</button><button id=help>遊び方</button></nav></header>
+<section><div id=turn></div><div role=status id=phrase></div><button id=drop>コマを落とす ↓</button></section>
+<article lang=en><aside id=starts></aside><div class=frame><div id=board></div></div></article><div lang=en id=ends></div>
+<footer><span>列を選ぶ（1〜7） → 英語で言う → コマを落とす</span><nav><button id=undo>↶ ひとつ戻す</button><button id=reset>最初から</button></nav></footer>
+<dialog id=rules aria-labelledby=guide><h2 id=guide>遊び方</h2>
+<p>２人で１台の画面を見ながら、交代で遊ぼう。赤が先攻だよ！</p>
+<div class=steps>
+<div><b>① 列を選ぼう</b><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="10" fill="#076964"/><circle cx="14" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="54" r="8" fill="#fff1bb" stroke="#ffce42" stroke-width="2"/><circle cx="54" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="14" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="34" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="34" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="54" cy="74" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="74" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><path d="M34 10V48m-6-7 6 7 6-7" fill="none" stroke="#152957" stroke-width="4"/></svg>列を選ぶと、コマが入るマスが光るよ。コマは下から順に積み重なるよ。</div>
+<div><b>② 英語で言おう</b><svg viewBox="0 0 186 82" aria-hidden="true"><rect x="1" y="6" width="96" height="32" rx="8" fill="white"/><circle cx="146" cy="22" r="21" fill="#fff1bb" stroke="#efb311"/><g fill="#152957" font-size="13" text-anchor="middle"><text x="49" y="27">It is (not) …</text><text x="111" y="27">→</text><text x="146" y="27">for me</text><text x="146" y="57">↓</text><text x="146" y="74">…to …</text></g></svg>左の言葉 →「for me」→ 下の言葉の順につなげよう。自分の気持ちに合わせて「not」を入れるか決めてね。</div>
+<div><b>③ コマを落とそう</b><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="10" fill="#076964"/><circle cx="14" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="54" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="57" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="14" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="34" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="34" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="54" cy="74" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="74" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/></svg>英語で言えたら「コマを落とす」を押そう。次は相手の番だよ！</div></div>
+<h3>自分の色のコマを先に４つ並べたら勝ち！</h3><div class=wins><div><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="10" fill="#076964"/><circle cx="14" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="14" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="17" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="34" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="37" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="34" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="37" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="54" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="57" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="14" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="34" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="74" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text></svg>たて</div><div><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="10" fill="#076964"/><circle cx="14" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="34" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="54" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="14" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="34" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="54" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="74" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="74" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text></svg>よこ</div><div><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="10" fill="#076964"/><circle cx="14" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="14" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="74" y="17" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="14" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="34" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="54" y="37" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="74" cy="34" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="74" y="37" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="14" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="34" cy="54" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="57" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="74" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="14" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="14" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="34" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="34" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="54" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="74" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text></svg>ななめ ↗</div><div><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="10" fill="#076964"/><circle cx="14" cy="14" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="14" y="17" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="34" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="54" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="14" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="34" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="14" y="37" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="34" cy="34" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="34" y="37" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="54" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="74" cy="34" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="14" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="34" cy="54" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="34" y="57" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="54" cy="54" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="54" y="57" fill="#49202a" text-anchor="middle" font-size="9">●</text><circle cx="74" cy="54" r="8" fill="#edf4ff" stroke="none" stroke-width="2"/><circle cx="14" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="14" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="34" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="34" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="54" cy="74" r="8" fill="#ffce42" stroke="none" stroke-width="2"/><text x="54" y="77" fill="#49202a" text-anchor="middle" font-size="9">★</text><circle cx="74" cy="74" r="8" fill="#ff705d" stroke="white" stroke-width="2"/><text x="74" y="77" fill="#49202a" text-anchor="middle" font-size="9">●</text></svg>ななめ ↘</div></div>
+<button autofocus onclick="rules.close()">わかった！</button></dialog>
+<dialog id=clearGame><h2>最初からやり直す？</h2><p>今のボードのコマだけが全部消えるよ。</p><button onclick="clearGame.close()">キャンセル</button> <button id=yes>やり直す</button></dialog>
 </main>
 <script>
 const rows=['easy|fun|important|good|difficult','nice|difficult|exciting|easy|boring'].map(x=>x.split('|'))
 const endings=['play this game|study English|do homework|brush your teeth|eat healthy|wake up early|dance like a robot','play this game|study every day|learn English|ride a bicycle|cook with friends|listen to music|travel alone'].map(x=>x.split('|'))
-const games=[[],[]],names=['Red','Yellow'],symbols=['●','★']
+const games=[[],[]],names=['赤','黄色'],symbols=['●','★']
 let level=0,choice=-1,land,ended
-function render(animate=false){
+function render(){
  const moves=games[level],grid=Array(35).fill(-1),tops=Array(7).fill(4),win=new Set()
  let last
  moves.forEach((c,i)=>{last=tops[c]--*7+c;grid[last]=i%2})
@@ -35,8 +79,8 @@ function render(animate=false){
  const player=(moves.length+Number(win.size>0))%2
  land=choice<0||ended?-1:tops[choice]
  ;[a,b].forEach((el,i)=>el.setAttribute('aria-pressed',level===i))
- turn.innerHTML='<i class="'+(player?'gold':'')+'">'+symbols[player]+'</i>'+(win.size?names[player]+' wins!':ended?'Draw':names[player]+'’s turn')
- phrase.textContent=win.size?'Four in a row!':ended?'The board is full.':land<0?'Choose a column.':'Say what’s true for you.'
+ turn.innerHTML='<i class="'+(player?'gold':'')+'">'+symbols[player]+'</i>'+(win.size?names[player]+'の勝ち！':ended?'引き分け':names[player]+'の番')
+ phrase.textContent=win.size?'４つそろった！':ended?'ボードがいっぱいだよ。':land<0?'コマを落とす列を選ぼう！':'自分に当てはまることを英語で言おう！'
  drop.disabled=land<0;undo.disabled=reset.disabled=!moves.length
  starts.innerHTML=rows[level].map(x=>'<div>It is (not) '+x+'…</div>').join('')
  ends.innerHTML=endings[level].map((x,c)=>'<div><small>'+(c+1)+'</small>…to '+x+'.</div>').join('')
@@ -44,23 +88,102 @@ function render(animate=false){
  tops.forEach((top,c)=>{
  const btn=document.createElement('button')
  btn.className='col'+(choice===c?' chosen':'');btn.disabled=ended||top<0
- btn.setAttribute('aria-label','Column '+(c+1)+(top<0?' full':', to '+endings[level][c]))
+ btn.setAttribute('aria-label',(c+1)+'列目'+(top<0?'、空きなし':', to '+endings[level][c]))
  btn.onclick=()=>select(c)
  for(let r=0;r<5;r++){
  const i=r*7+c,v=grid[i]
- btn.innerHTML+='<span class="cell '+(choice===c&&land===r?'target':'')+'">'+(v<0?'for me':'<span style="--from:-'+(r+1)*120+'%" class="chip '+(v?'gold ':'')+(win.has(i)?'win ':'')+(animate&&last===i?'fall':'')+'">'+symbols[v]+'</span>')+'</span>'
+ btn.innerHTML+='<span class="cell '+(choice===c&&land===r?'target':'')+'">'+(v<0?'for me':'<span style="--from:-'+(r+1)*120+'%" class="chip '+(v?'gold ':'')+(win.has(i)?'win ':'')+'">'+symbols[v]+'</span>')+'</span>'
  }
  board.append(btn)
  })
 }
-function select(c){if(board.children[c].disabled)return;choice=c;render();drop.focus({preventScroll:true})}
+let ctx,master,busy=false,enabled=true
+try{enabled=localStorage.getItem('eg-sound')!=='off'}catch{}
+function label(){sound.textContent=enabled?'音 ON':'音 OFF';sound.setAttribute('aria-pressed',enabled)}
+label()
+function audio(){
+ if(!enabled)return
+ try{
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)}
+ if(ctx.state==='suspended')ctx.resume()
+ }catch{enabled=false;label()}
+}
+sound.onclick=()=>{
+ enabled=!enabled;label()
+ try{localStorage.setItem('eg-sound',enabled?'on':'off')}catch{}
+ audio();if(master)master.gain.value=enabled?1:0
+ hit(1140,.08)
+}
+// Short noise transients excite a set of decaying plastic resonances.
+function hit(freq,vol,delay=0,length=.085,music=false){
+ if(!enabled||!master)return
+ const sr=ctx.sampleRate,buf=ctx.createBuffer(1,Math.ceil(sr*length),sr),data=buf.getChannelData(0)
+ for(let k=0;k<data.length;k++){
+ const t=k/sr,w=t*freq*2*Math.PI
+ data[k]=vol*Math.exp(-6*t/length)*(Math.sin(w)+ (music?.16*Math.sin(w*2):.55*Math.sin(2.37*w)+.32*Math.sin(3.81*w)+(Math.random()-.5)*3*Math.exp(-400*t)))
+ }
+ const src=ctx.createBufferSource();src.buffer=buf;src.connect(master);src.start(ctx.currentTime+delay)
+}
+const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
+function lock(value){busy=value;document.querySelector('main').inert=value}
+async function release(){
+ if(busy||land<0)return
+ const c=choice,r=land,player=games[level].length%2
+ const cells=[...board.children[c].children].slice(0,r+1)
+ const ms=reduced()?0:210*Math.sqrt(r+1)
+ lock(true);audio()
+ try{
+ if(ms){
+ const pitch=cells[0].parentElement.clientHeight/5
+ const frames=[]
+ for(let i=0;i<=30;i++){
+ const x=i/30
+ frames.push({offset:x*ms/(ms+155),y:-(1-x*x)*(r+1)*pitch,angle:-12*(1-x)})
+ }
+ for(const [t,y,angle] of [[55,-.13,5],[110,0,-2],[135,-.025,1],[155,0,0]])frames.push({offset:(ms+t)/(ms+155),y:y*pitch,angle})
+ // Each aperture clips its own view of the same falling piece.
+ const animations=cells.map((cell,j)=>{
+ const piece=document.createElement('span')
+ piece.className='chip'+(player?' gold':'')
+ piece.textContent=symbols[player];cell.append(piece)
+ return piece.animate(frames.map(f=>({offset:f.offset,transform:'translateY('+(f.y+(r-j)*pitch)+'px) rotate('+f.angle+'deg)'})),{duration:ms+155,fill:'both'}).finished
+ })
+ for(let t=0;t<ms-25;t+=29)hit(650+Math.random()*650,.018,t/1000,.038)
+ hit(r===4?292:833,.19,ms/1000,r===4?.18:.09)
+ hit(r===4?430:960,.065,ms/1000+.11)
+ await Promise.all(animations)
+ }else hit(r===4?292:833,.19)
+ games[level].push(c);refresh()
+ if(board.querySelector('.win'))[523,659,784,1047].forEach((f,i)=>hit(f,.09,.12*i,.38,true))
+ }finally{lock(false)}
+}
+async function emptyBoard(){
+ lock(true);audio()
+ try{
+ const list=[...board.querySelectorAll('.chip')].reverse()
+ await Promise.all(list.map((el,i)=>{
+ const delay=reduced()?0:i*16+Math.random()*70
+ if(i<12)hit(340+Math.random()*530,.065,.09+delay/1000,.1)
+ return el.animate([{transform:'translateY(0)'},{transform:'translateY(110%) rotate(35deg)'}],{delay,duration:reduced()?0:175,easing:'ease-in',fill:'forwards'}).finished
+ }))
+ }finally{lock(false)}
+}
+
+function select(c){if(busy||board.children[c].disabled)return;audio();hit(1400,.045);choice=c;render();drop.focus({preventScroll:true})}
 function refresh(){choice=-1;render()}
 a.onclick=()=>{level=0;refresh()};b.onclick=()=>{level=1;refresh()}
-drop.onclick=()=>{if(land<0)return;games[level].push(choice);choice=-1;render(true)}
+drop.onclick=release
 undo.onclick=()=>{games[level].pop();refresh()}
 help.onclick=()=>rules.showModal()
 reset.onclick=()=>clearGame.showModal()
-yes.onclick=()=>{games[level].length=0;clearGame.close();refresh()}
+yes.onclick=async()=>{clearGame.close();await emptyBoard();games[level].length=0;clearGame.close();refresh()}
 document.onkeydown=e=>{if(!document.querySelector('dialog[open]')&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/^[1-7]$/.test(e.key))select(+e.key-1)}
 render()
+const guideKey='sentence-four:tabletop-guide-ja-v1'
+let firstVisit=true
+try{firstVisit=!localStorage.getItem(guideKey)}catch{}
+if(firstVisit){
+ rules.showModal()
+ try{localStorage.setItem(guideKey,'seen')}catch{}
+}
 </script></html>
